@@ -51,9 +51,13 @@ export async function getCities(): Promise<CitiesResult> {
       .select("id, name")
       .order("name", { ascending: true })
 
-    if (error) return { ok: false, error: error.message }
+    if (error) {
+      console.error("getCities failed", error)
+      return { ok: false, error: error.message }
+    }
     return { ok: true, cities: (data ?? []) as City[] }
   } catch (e) {
+    console.error("getCities failed", e)
     const message = e instanceof Error ? e.message : "Unknown error"
     return { ok: false, error: message }
   }
@@ -85,7 +89,10 @@ export async function getCompanies(
 
     const { data, error, count } = await query
 
-    if (error) return { ok: false, error: error.message }
+    if (error) {
+      console.error("getCompanies failed", error)
+      return { ok: false, error: error.message }
+    }
 
     const rows: CompanyRow[] = ((data ?? []) as CompanyQueryRow[]).map(
       (row) => ({
@@ -103,6 +110,7 @@ export async function getCompanies(
 
     return { ok: true, rows, total: count ?? rows.length }
   } catch (e) {
+    console.error("getCompanies failed", e)
     const message = e instanceof Error ? e.message : "Unknown error"
     return { ok: false, error: message }
   }
